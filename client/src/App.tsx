@@ -1,10 +1,14 @@
 import React from 'react'
-import SignUp from './screens/userAuthentication/signup/SignUp'
+import Authenticator from './screens/userAuthentication/Authenticator'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 
 export default function App() {
   return (
-    <div>
-      <SignUp />
-    </div>
+    <BrowserRouter>
+     <Routes>
+       <Route path='/' element={ <Authenticator/>}/>
+       <Route path='/login' element={ <Navigate to="/"/>}/>       
+     </Routes>
+    </BrowserRouter>
   )
 }
